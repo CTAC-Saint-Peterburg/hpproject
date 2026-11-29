@@ -9,6 +9,7 @@ import { CAULDRON } from '../Pot/cauldronGeometry';
 import { PotMist } from '../Pot/PotMist';
 import { CrystalModel } from './BestiaryModel';
 import { useReducedMotion } from './useReducedMotion';
+import SpinMachine from '../Spin/SpinMachine';
 
 function PreviewScene({ mode, rating, equipment, reduced }) {
   const group = useRef(), crystal = useRef(), time = useRef(0);
@@ -35,7 +36,7 @@ function PreviewScene({ mode, rating, equipment, reduced }) {
       {mode === 'brewing' ? <group rotation={[CAULDRON.tilt, 0, 0]}>
         <CauldronModel color={potColor} warmth={0} /><CauldronStars rating={rating} preview />
         <PotMist preview warmth={1} strength={2.5} />
-      </group> : <CrystalModel color={crystalColor} materialRef={crystal} />}
+      </group> : mode === 'spin' ? <group scale={.45} position={[-.12,0,0]}><SpinMachine preview reduced={reduced}/></group> : <CrystalModel color={crystalColor} materialRef={crystal} />}
     </group>
     {mode === 'brewing' && [-1, 1].flatMap(x => [-1, 1].map(y =>
       <PotMist key={`${x}:${y}`} preview warmth={.8} strength={1.6} phase={x + y + 3}

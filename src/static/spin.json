@@ -1,0 +1,121 @@
+{
+  "duration": 10,
+  "stopTimes": [
+    9.1,
+    9.4,
+    9.7,
+    10
+  ],
+  "settleSeconds": 0.8,
+  "visualSpeed": 14,
+  "fireMultiplier": 1.65,
+  "effectSeconds": 1.2,
+  "duplicateStones": 200,
+  "symbols": [
+    "coin",
+    "leaf",
+    "slime",
+    "wand",
+    "pot",
+    "crystal"
+  ],
+  "rules": [
+    {
+      "id": "wand",
+      "symbol": "wand",
+      "count": 4,
+      "kind": "item",
+      "category": "wand"
+    },
+    {
+      "id": "pot",
+      "symbol": "pot",
+      "count": 4,
+      "kind": "item",
+      "category": "pot"
+    },
+    {
+      "id": "crystal",
+      "symbol": "crystal",
+      "count": 4,
+      "kind": "item",
+      "category": "crystal"
+    },
+    {
+      "id": "coins4",
+      "symbol": "coin",
+      "count": 4,
+      "kind": "stones",
+      "amount": 500
+    },
+    {
+      "id": "leaf4",
+      "symbol": "leaf",
+      "count": 4,
+      "kind": "potion",
+      "quality": "fine"
+    },
+    {
+      "id": "slime4",
+      "symbol": "slime",
+      "count": 4,
+      "kind": "potion",
+      "quality": "masterwork"
+    },
+    {
+      "id": "coins3",
+      "symbol": "coin",
+      "count": 3,
+      "kind": "stones",
+      "amount": 150
+    },
+    {
+      "id": "triple",
+      "symbol": "any",
+      "count": 3,
+      "kind": "stones",
+      "amount": 75
+    }
+  ],
+  "cost": 60,
+  "fireExtraSeconds": 2,
+  "maxExtraSeconds": 6,
+  "outcomes": [
+    {
+      "ruleId": null,
+      "weight": 60
+    },
+    {
+      "ruleId": "triple",
+      "weight": 20
+    },
+    {
+      "ruleId": "coins3",
+      "weight": 8
+    },
+    {
+      "ruleId": "coins4",
+      "weight": 3
+    },
+    {
+      "ruleId": "leaf4",
+      "weight": 3
+    },
+    {
+      "ruleId": "slime4",
+      "weight": 2
+    },
+    {
+      "ruleId": "wand",
+      "weight": 2
+    },
+    {
+      "ruleId": "pot",
+      "weight": 1
+    },
+    {
+      "ruleId": "crystal",
+      "weight": 1
+    }
+  ]
+}

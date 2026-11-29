@@ -35,6 +35,26 @@ export function resolveEquipmentProfile(saved = {}) {
 }
 
 export const useGameStore = create(persist((set, get) => ({
+  paySpin: amount => {
+    if (!Number.isInteger(amount) || amount <= 0 || get().stones < amount) return false;
+    set({ stones: get().stones - amount }); return true;
+  },
+  grantSpinReward: reward => {
+    const s = get();
+    if (reward.kind === 'stones' && Number.isFinite(reward.amount) && reward.amount > 0) {
+      set({ stones: s.stones + Math.floor(reward.amount) }); return reward;
+    }
+    if (reward.kind === 'item') {
+      const item = shopItems.find(entry => entry.id === reward.id && equipmentTypes.includes(entry.type));
+      if (!item) return { kind: 'none' };
+      if (s.ownedItems.includes(item.id)) return get().grantSpinReward({ kind: 'stones', amount: reward.fallback });
+      set({ ownedItems: [...s.ownedItems, item.id] }); return reward;
+    }
+    if (reward.kind === 'potion' && POTION_IDS.includes(reward.id) && POTION_QUALITIES.includes(reward.quality)) {
+      set({ potionInventory: addPotionInventory(s.potionInventory, [reward.id], reward.quality) }); return reward;
+    }
+    return { kind: 'none' };
+  },
 
   enemies: [], projectiles: [], selectedEnemyId: null, enemiesSpawned: 0,
   nextEnemyAt: null, enemySerial: 0, slimeRespawnAt: null,

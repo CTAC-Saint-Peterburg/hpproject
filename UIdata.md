@@ -1,6 +1,27 @@
 # UIdata — опись текущего интерфейса
 
-Снимок исходников от **28.11.2026**, версия разработки **5.10.0**, пункты **38–54**. Стабильная база5.5.0 сохранена отдельно. Значения проверены по исходникам и автоматическим тестам; визуальная приёмка APK на телефоне ещё не выполнена.
+Снимок исходников от **29.11.2026**, версия разработки **6.0.1**, пункты **38–55**. Стабильная база5.5.0 сохранена отдельно. Значения проверены по исходникам и автоматическим тестам; визуальная приёмка APK на телефоне ещё не выполнена.
+
+## 55 — «Крутить»
+
+Главное меню теперь содержит3 режима (варка → защита → Крутить), обе стрелки циклические. Размеры карточки прежние, в третьей — SpinMachine preview scale.45 и подпись о цене60stones. После «Играть» landscape-сцена; выход обычной книжкой справа, подсказка? снизу слева, общая кнопка автовыбора снизу справа. Полные правила/ограничения/приёмка — UI55_REPORT.md.
+
+| Элемент | Размер / позиция / состояние |
+| --- | --- |
+| Камера / фон | [0,.35,7.6], FOV42°, DPR1–1.5; CastleRoom без мебели |
+| Автомат | Центр [.5,.5,0],4 цилиндра с6 гранями, радиус1/ширина.94, шаг1.1; две стойки [.28,2.35,1.7], основание [4.95,.18,1.8] |
+| Материалы | button, roomWoodDark, coinBorder; символы coin/health/potSelected/crystalBurn/rune/crystalFreeze; текстуры не добавлялись |
+| Выбор | Жёлтый runeStart wireframe×1.06 выбранного барабана; у рычага ярче ручка/стойка. В процессе доступны только вращающиеся барабаны |
+| Книжка | Прежний TriptychModel, высота80 CSS px; x=43% ширины от центра, y=cameraY+34% высоты; Html кнопка52×76px |
+| Таблица | Слева10px, сверху16px, снизу92px, ширина24%, padding8px, поверхность surfaceVeil/border coinBorder2px; заголовок20px, строки15px/600, SVG20px |
+| Низкий экран≤400px | Таблица left6/top8/bottom64/padding5, заголовок16px, строки12px, SVG16px; внутренний scroll при необходимости |
+| Подсказка | Низ5px, края80px (60px на низком), font14px/1.35 (12px), max-height50px (44px), surfaceVeil; ? отключает по прежней настройке |
+| Руны | top73%/left57%, SpellHint в кругах38px (32px на низком), подписи14px (12px); прежний6сек цикл появления/затухания |
+| Результат/выбор | top12%/left29%/width49%, центр, runeStart20px/700, подпись15px; на низком16/12px. Награда появляется после последнего барабана |
+| Эффекты |16 частиц в покое/64 при вращении, без текстур; point size3.5px (2px preview), opacity.7; пульсация±.006/±.035 |
+| Пауза | Отдельная полупрозрачная накладка с rune28px и кнопкой продолжения; таймер и модель заморожены |
+
+Руны используют SpellHint из варки, цвета heat/cool, контур1px и свечение6px. Рычаг: ручка.38, шток.16, соединение.8×.22×.22, наклон+1.2рад к камере. Цена60stones показана в меню/приглашении; недостаток валюты выводится в status. Symbol ShapeGeometry и SVG таблицы имеют общие контуры. Звуки spincoin/spell/getcoin переиспользуются, настройки прежние. Новый CSS `Spin/Spin.css` приведён снимком в конце. Five-language строки в ru/en/es/fr/zh. Состояния/сохранение проверены тестами, положение и читаемость на телефоне требуют визуальной приёмки.
 
 ## 54 — ориентация, безопасные отступы и читаемость
 
@@ -1139,4 +1160,46 @@ button:disabled { opacity:.45;cursor:default; }
 }
 @media (prefers-reduced-motion:reduce) { .app .pause-notice { animation:none; } }
 
+```
+
+## CSS snapshot 55: Spin/Spin.css
+
+```css
+.spin-game,.spin-canvas { position:absolute;inset:0; }
+.spin-canvas { touch-action:none; }
+.spin-combinations { position:absolute;left:10px;top:16px;bottom:92px;width:24%;box-sizing:border-box;padding:8px;background:var(--color-surface-veil);border:2px solid var(--color-coin-border);border-radius:6px;overflow:auto; }
+.spin-combinations h2 { margin:0 0 8px;font-size:20px;color:var(--color-rune-start);text-align:center; }
+.spin-combo { display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:15px;font-weight:600;color:var(--color-rune);line-height:1.3;padding:4px 0;border-bottom:1px solid var(--color-border); }
+.spin-combo>span:first-child { display:flex;align-items:center;gap:2px;white-space:nowrap; }
+.spin-combo>span:last-child { text-align:right; }
+.spin-symbol { width:20px;height:20px;flex:none;vertical-align:middle; }
+.spin-combo.is-win { color:var(--color-rune-start);background:var(--color-button); }
+.spin-combinations small { display:block;font-size:12px;line-height:1.3;margin-top:8px; }
+.spin-wallet { position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:18px;font-weight:700;color:var(--color-rune);background:var(--color-surface-veil);padding:4px 8px;border-radius:5px; }
+.spin-runes { position:absolute;top:73%;left:57%;transform:translateX(-50%);display:flex;gap:18px;color:var(--color-rune);pointer-events:none; }
+.spin-feedback { position:absolute;top:12%;left:29%;width:49%;text-align:center;font-size:20px;font-weight:700;color:var(--color-rune-start);text-shadow:0 1px 3px var(--color-black);pointer-events:none; }
+.spin-feedback small { display:block;font-size:15px;color:var(--color-rune); }
+.spin-help { position:absolute;bottom:5px;left:80px;right:80px;margin:0;text-align:center;font-size:14px;color:var(--color-rune);line-height:1.35;padding:5px;background:var(--color-surface-veil);border-radius:4px;max-height:50px;overflow:auto; }
+.spin-help[hidden] { display:none; }
+.spin-paused { position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--color-surface-veil);color:var(--color-rune); }
+.spin-paused p { font-size:28px;font-weight:700; }
+@media(max-height:400px) {
+ .spin-combinations { left:6px;top:8px;bottom:64px;padding:5px; }
+ .spin-combinations h2 { font-size:16px;margin-bottom:3px; }
+ .spin-combo { font-size:12px;padding:2px 0;gap:2px; }
+ .spin-symbol { width:16px;height:16px; }
+ .spin-combinations small { font-size:11px;margin-top:4px; }
+ .spin-feedback { font-size:16px;top:13%; }
+ .spin-feedback small { font-size:12px; }
+ .spin-runes { top:74%;gap:10px; }
+ .spin-help { left:60px;right:60px;font-size:12px;max-height:44px; }
+}
+
+.spin-runes .pot-rune { width:auto;min-width:80px; }
+.spin-runes .spell-hint { width:38px;height:38px;border:1px solid currentColor;box-shadow:0 0 6px currentColor; }
+.spin-runes .pot-rune span:last-child { font-size:14px;font-weight:600; }
+@media(max-height:400px) {
+ .spin-runes .spell-hint { width:32px;height:32px; }
+ .spin-runes .pot-rune span:last-child { font-size:12px; }
+}
 ```

@@ -13,6 +13,24 @@ class FakeDocument {
   count() { return [...this.listeners.values()].reduce((sum, listeners) => sum + listeners.size, 0); }
 }
 
+test('spin stops menu ambient, emits each cue once and obeys pause and cleanup',()=>{
+ const f=fixture();f.cleanup();f.commands.length=0;
+ const spinStore=createStore(()=>({active:false,paused:false,phase:'idle',serial:0,castSequence:0,result:null}));
+ const dispose=createGameAudioBinding({...f,spinStore});
+ spinStore.setState({active:true});
+ assert.deepEqual(f.commands.filter(c=>c.method==='setAmbient').at(-1).args,[false]);
+ spinStore.setState({phase:'spinning',serial:1});
+ spinStore.setState({elapsed:1});
+ spinStore.setState({castSequence:1,spellId:2});
+ spinStore.setState({result:{reward:{kind:'stones',amount:25}},phase:'revealed'});
+ spinStore.setState({elapsed:6});
+ assert.deepEqual(f.plays(),['defense.coinToss','spell.2','defense.coinReward']);
+ spinStore.setState({paused:true});
+ assert.deepEqual(f.commands.filter(c=>c.method==='setPaused').at(-1).args,[true]);
+ dispose();const count=f.commands.length;spinStore.setState({serial:2,phase:'spinning',paused:false});
+ assert.equal(f.commands.length,count);
+});
+
 function control(kind, options = {}) {
   const node = {
     disabled: options.disabled ?? false,

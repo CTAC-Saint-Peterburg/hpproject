@@ -5,9 +5,10 @@ const latestReward = state => Math.max(state.rewardSerial ?? 0, ...(state.reward
 
 // Store events, rather than render frames, own sound playback. Every binding
 // starts from the current state so mounting or changing tabs cannot replay it.
-export function createGameAudioBinding({ gameStore, defenseStore, settingsStore, manager, documentTarget }) {
+export function createGameAudioBinding({ gameStore, defenseStore, spinStore, settingsStore, manager, documentTarget }) {
   let game = gameStore.getState();
   let defense = defenseStore.getState();
+  let spin = spinStore?.getState();
   let settings = settingsStore.getState();
   let highestRewardId = latestReward(defense);
   const pendingRewards = new Map();
@@ -24,14 +25,22 @@ export function createGameAudioBinding({ gameStore, defenseStore, settingsStore,
   const play = code => call('play', code);
   const syncPlayback = () => {
     const defenseActive = defense.phase !== 'idle';
-    const paused = Boolean(documentTarget?.hidden || (defenseActive ? defense.paused : game.startGame && game.paused));
-    const ambient = !paused && !game.startGame && !defenseActive;
+    const paused = Boolean(documentTarget?.hidden || (spin?.active ? spin.paused : defenseActive ? defense.paused : game.startGame && game.paused));
+    const ambient = !paused && !game.startGame && !defenseActive && !spin?.active;
     if (paused !== lastPaused) { lastPaused = paused; call('setPaused', paused); }
     if (ambient !== lastAmbient) { lastAmbient = ambient; call('setAmbient', ambient); }
   };
 
   call('setSettings', { enabled: settings.enabled, volume: settings.volume });
   syncPlayback();
+
+  const unsubscribeSpin = spinStore?.subscribe(state => {
+    const previous = spin; spin = state; syncPlayback();
+    if (!state.active || state.paused) return;
+    if (state.serial !== previous.serial && state.phase === 'spinning') play('defense.coinToss');
+    if (state.castSequence !== previous.castSequence && validSpell(state.spellId)) play('spell.' + state.spellId);
+    if (state.result && state.result !== previous.result && state.result.reward.kind !== 'none') play('defense.coinReward');
+  });
 
   const unsubscribeGame = gameStore.subscribe(state => {
     const previous = game;
@@ -117,6 +126,7 @@ export function createGameAudioBinding({ gameStore, defenseStore, settingsStore,
   return () => {
     unsubscribeGame();
     unsubscribeDefense();
+    unsubscribeSpin?.();
     unsubscribeSettings();
     for (const [type, listener, options] of listeners) documentTarget?.removeEventListener(type, listener, options);
     pendingRewards.clear();

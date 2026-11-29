@@ -18,12 +18,15 @@ import './modules/Display/Mobile54.css';
 import ScreenOrientation from './modules/Display/ScreenOrientation';
 import { isGameplayScreen } from './modules/Display/screenMode';
 import { useTriptychStore } from './modules/Menu/triptychStore';
+import { useSpinStore } from './modules/Spin/SpinStore';
+import SpinScene from './modules/Spin/SpinScene';
 export default function App() {
   const runId = useGameStore(s => s.runId);
   const playing = useGameStore(s => s.startGame);
   const defense = useDefenseStore(s => s.phase !== 'idle');
+  const spinning = useSpinStore(s => s.active);
   const status = useGameStore(s => s.status), arenaPhase = useDefenseStore(s => s.phase), menuPhase = useTriptychStore(s => s.phase);
-  const gameplay = isGameplayScreen(playing, status, arenaPhase, menuPhase);
-  return <main className={'app ' + (gameplay ? 'screen-game' : 'screen-menu')}><ScreenOrientation gameplay={gameplay} /><AndroidLifecycle /><GameAudio /><GlobalInput /><GameFrame active={gameplay}>{defense ? <DefenseScene /> : <>{playing && <Scene key={runId} />}<GameHud /></>}{gameplay && <TargetPrompt />}</GameFrame><TriptychMenu activeGame={defense || playing} /><CheatsMenu /></main>;
+  const gameplay = isGameplayScreen(playing, status, arenaPhase, menuPhase, spinning);
+  return <main className={'app ' + (gameplay ? 'screen-game' : 'screen-menu')}><ScreenOrientation gameplay={gameplay} /><AndroidLifecycle /><GameAudio /><GlobalInput /><GameFrame active={gameplay}>{spinning ? <SpinScene /> : defense ? <DefenseScene /> : <>{playing && <Scene key={runId} />}<GameHud /></>}{gameplay && <TargetPrompt />}</GameFrame><TriptychMenu activeGame={spinning || defense || playing} /><CheatsMenu /></main>;
 }
 

@@ -21,6 +21,19 @@ test('buying any quality uses its own price, persists that exact bottle and reje
 
 const defaults = { wand: 'wand_default', pot: 'pot_default', crystal: 'crystal_default' };
 
+test('spin prizes persist as ordinary ownership, quality inventory and stones without equipping items', async()=>{
+ const {s,saved}=await fixture({stones:100,potionInventory:{}});
+ const equipment={...s().equippedItems},item=catalog.find(i=>i.type==='wand'&&!i.default),potion=potionTypes[0];
+ assert.equal(s().grantSpinReward({kind:'item',id:item.id,fallback:200}).kind,'item');
+ assert.deepEqual(s().equippedItems,equipment);assert.ok(s().ownedItems.includes(item.id));
+ assert.equal(s().grantSpinReward({kind:'item',id:item.id,fallback:200}).kind,'stones');
+ assert.equal(s().stones,300);
+ s().grantSpinReward({kind:'potion',id:potion.id,quality:'masterwork'});
+ const state=JSON.parse(saved.get('hpproject-save-v1')).state;
+ assert.equal(state.ownedItems[item.id],1);assert.equal(state.potionInventory[potion.id].masterwork,1);
+ const restored=await fixture(state);assert.equal(restored.s().stones,300);assert.ok(restored.s().ownedItems.includes(item.id));
+});
+
 test('binary ownership round-trips and migrates legacy purchases without accepting zero flags', async () => {
   const { s, saved } = await fixture({ ownedItems: ['wand_ruby'], equippedItems: { wand: 'wand_ruby' }, stones: 300 });
   s().changeStones(1);
@@ -214,4 +227,11 @@ test('invalid configured prices and qualities cannot deduct currency or create p
     potion.price = potionPrice;
     potion.purchaseQuality = quality;
   }
+});
+
+test('spin payment deducts exactly once per call and rejects invalid or unaffordable costs',async()=>{
+ const {s}=await fixture({stones:60});
+ for(const cost of [-1,0,.5,NaN,Infinity,61])assert.equal(s().paySpin(cost),false);
+ assert.equal(s().stones,60);assert.equal(s().paySpin(60),true);assert.equal(s().stones,0);
+ assert.equal(s().paySpin(60),false);assert.equal(s().stones,0);
 });
