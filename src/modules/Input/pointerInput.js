@@ -72,7 +72,7 @@ export function createPointerInput(options = {}) {
       const point = pointerPoint(event, rect);
       if (!point) return null;
       const currentMode = mode(), touch = isTouchInput(event, currentMode);
-      const role = touch && options.isNearHeld?.(point, event, rect) ? 'drag' : 'cast';
+      const role = (options.isDragStart?.(point, event, rect) || (touch && options.isNearHeld?.(point, event, rect))) ? 'drag' : 'cast';
       session = { id: event.pointerId, role, touch, mode: currentMode, distance: 0,
         lastX: event.clientX, lastY: event.clientY, points: [], aspectRatio: rect.width / rect.height };
       options.onSuppressClick?.(role === 'drag', session.id);

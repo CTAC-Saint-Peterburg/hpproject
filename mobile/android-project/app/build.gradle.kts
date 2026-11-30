@@ -18,8 +18,8 @@ android {
         applicationId = "com.example.hpgame"
         minSdk = 24
         targetSdk = 37
-        versionCode = 6101
-        versionName = "6.0.1"
+        versionCode = 6201
+        versionName = "6.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
-import { Billboard, Html } from '@react-three/drei';
+import { Canvas } from '@react-three/fiber';
+import FloatingMenuBook from '../Menu/FloatingMenuBook';
 import { useTranslation } from 'react-i18next';
 import CastleRoom from '../Room/CastleRoom';
-import TriptychModel from '../Menu/TriptychModel';
+
 import { openTriptych } from '../Menu/triptychStore';
 import { useReducedMotion } from '../Menu/useReducedMotion';
 import { HintToggle } from '../Menu/HintControls';
@@ -24,15 +24,6 @@ import SpinMachine from './SpinMachine';
 import { SpinSymbolIcon } from './SpinSymbol';
 import './Spin.css';
 
-function SpinBook() {
-  const { camera, viewport, size }=useThree(),{t}=useTranslation();
-  const reduced=useReducedMotion(),view=viewport.getCurrentViewport(camera,[0,0,0]);
-  return <Billboard position={[view.width*.43,camera.position.y+view.height*.34,0]}>
-    <group scale={view.height/size.height*80/3.2}><TriptychModel reduced={reduced}/></group>
-    <Html center zIndexRange={[20,15]}><button className="scene-control scene-menu-compact" aria-label={t('menu.return')}
-      onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();openTriptych();}}>menu</button></Html>
-  </Billboard>;
-}
 function rewardText(t,reward) {
   if(!reward||reward.kind==='none')return t('spin.noPrize');
   if(reward.kind==='stones')return t('spin.stonesPrize',{value:reward.amount});
@@ -83,7 +74,7 @@ export default function SpinScene() {
       <Canvas camera={{position:[0,.35,7.6],fov:42}} dpr={[1,1.5]}>
         <CastleRoom furniture={false}/>
         <group position={[.5,.5,0]}><SpinMachine gestureRef={gestureRef} reduced={reduced}/></group>
-        <SpinBook/>
+        <FloatingMenuBook/>
       </Canvas>
       <MagicGestureTrail points={stroke} paused={s.paused} enabled/>
     </div>

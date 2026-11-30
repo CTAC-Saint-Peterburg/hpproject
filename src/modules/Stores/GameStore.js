@@ -1,3 +1,4 @@
+import { guideActions, freshGuide } from '../Guide/guideState';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import missions from '../../static/missions.json';
@@ -35,6 +36,7 @@ export function resolveEquipmentProfile(saved = {}) {
 }
 
 export const useGameStore = create(persist((set, get) => ({
+  ...guideActions(set),
   paySpin: amount => {
     if (!Number.isInteger(amount) || amount <= 0 || get().stones < amount) return false;
     set({ stones: get().stones - amount }); return true;
@@ -120,7 +122,7 @@ export const useGameStore = create(persist((set, get) => ({
   tutorialProgress: {},
   resetProgress: () => {
     get().exitToMenu();
-    set({ stones: 0, unlocked: [], records: {}, completed: [], tutorialProgress: {}, mageCards: {},
+    set({ guide: freshGuide(), stones: 0, unlocked: [], records: {}, completed: [], tutorialProgress: {}, mageCards: {},
       selectedLevel: 'level_01', fireHintSeen: false, ...resolveEquipmentProfile(),
       ...resolvePotionProfile({}), showFirstVisitWelcome: false });
   },
@@ -327,7 +329,7 @@ export const useGameStore = create(persist((set, get) => ({
         (mission.enemySpawn.spawnWindow ?? mission.timeLimit ?? 150) * 1000 /
         (Math.max(1, Math.min(10, Math.trunc(mission.enemySpawn.rarity || 1))) + 1) : null });
   },
-  exitToMenu: () => set({ timerFrozen: false, ingredientFlight: null, ingredientRefills: {}, runId: 0, startGame: false, status: 'idle', paused: false, pausedAt: null, currentSpell: null, spellCast: null, isPotSelected: false, heatLevel: 0, selectedIngredientId: null, heldIngredientId: null, agitation: 0, stirUntil: 0, enemies: [], projectiles: [], selectedEnemyId: null, nextEnemyAt: null, slimeRespawnAt: null }),
+  exitToMenu: () => set({ guideActive: false, timerFrozen: false, ingredientFlight: null, ingredientRefills: {}, runId: 0, startGame: false, status: 'idle', paused: false, pausedAt: null, currentSpell: null, spellCast: null, isPotSelected: false, heatLevel: 0, selectedIngredientId: null, heldIngredientId: null, agitation: 0, stirUntil: 0, enemies: [], projectiles: [], selectedEnemyId: null, nextEnemyAt: null, slimeRespawnAt: null }),
   tick: now => {
     const s = get();
     if (!s.startGame || s.status !== 'playing' || s.paused) return;
@@ -402,7 +404,7 @@ export const useGameStore = create(persist((set, get) => ({
   name: 'hpproject-save-v1',
   merge: (saved, current) => ({ ...current, ...saved, ...resolvePotionProfile(saved), ...resolveEquipmentProfile(saved) }),
   onRehydrateStorage: () => state => state?.markProfileInitialized(),
-  partialize: s => ({ stones: s.stones, unlocked: s.unlocked, records: s.records, completed: s.completed, tutorialProgress: s.tutorialProgress,
+  partialize: s => ({ guide: s.guide, stones: s.stones, unlocked: s.unlocked, records: s.records, completed: s.completed, tutorialProgress: s.tutorialProgress,
     ownedItems: Object.fromEntries(shopItems.filter(item => permanentTypes.includes(item.type)).map(item => [item.id, s.ownedItems.includes(item.id) ? 1 : 0])),
     equippedItems: s.equippedItems, potionInventory: s.potionInventory, mageCards: s.mageCards, firstVisitGranted: s.firstVisitGranted, fireHintSeen: s.fireHintSeen }),
 }));

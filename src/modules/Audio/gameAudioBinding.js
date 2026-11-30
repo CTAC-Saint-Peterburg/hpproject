@@ -26,7 +26,7 @@ export function createGameAudioBinding({ gameStore, defenseStore, spinStore, set
   const syncPlayback = () => {
     const defenseActive = defense.phase !== 'idle';
     const paused = Boolean(documentTarget?.hidden || (spin?.active ? spin.paused : defenseActive ? defense.paused : game.startGame && game.paused));
-    const ambient = !paused && !game.startGame && !defenseActive && !spin?.active;
+    const ambient = !paused && !game.startGame && !game.guideActive && !defenseActive && !spin?.active;
     if (paused !== lastPaused) { lastPaused = paused; call('setPaused', paused); }
     if (ambient !== lastAmbient) { lastAmbient = ambient; call('setAmbient', ambient); }
   };
@@ -46,6 +46,8 @@ export function createGameAudioBinding({ gameStore, defenseStore, spinStore, set
     const previous = game;
     game = state;
     syncPlayback();
+    if (state.guideActive && state.guideCast !== previous.guideCast && validSpell(state.guideCast?.spellId)) play('spell.' + state.guideCast.spellId);
+    if (state.guideActive && state.guide.counts[3] === 2 && previous.guide?.counts[3] === 1) play('brewing.recipeAdvance');
     if (!state.startGame || state.paused || defense.phase !== 'idle') return;
     const cast = state.spellCast;
     if (cast && validSpell(cast.spellId) && (state.runId !== previous.runId || cast.sequence !== previous.spellCast?.sequence)) {

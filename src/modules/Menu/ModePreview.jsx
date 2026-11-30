@@ -46,6 +46,7 @@ function PreviewScene({ mode, rating, equipment, reduced }) {
 
 export default function ModePreview(props) {
   const reduced = useReducedMotion();
+  if (props.mode === 'guide') return <div className="guide-preview" aria-hidden="true"><span className="hint-toggle hint-toggle-on">?</span></div>;
   return <div className="mode-preview-canvas" aria-hidden="true">
     <Canvas dpr={1} frameloop={reduced ? 'demand' : 'always'} camera={{ position: [0, .2, 6], fov: 34 }} gl={{ antialias: false, alpha: true }}>
       <PreviewScene key={props.mode} {...props} reduced={reduced} />

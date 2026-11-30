@@ -1,20 +1,18 @@
+import SlimeRunes from './SlimeRunes';
 import { theme } from '../../static/theme';
 import { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import SelectionSparks from '../Input/SelectionSparks';
 import { BackSide } from 'three';
-import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../Stores/GameStore';
 import { ENEMY_TYPES } from '../../static/enemies';
 import { workshopEnemyPosition } from '../Room/workshopLayout';
-import { spellLessons } from '../../static/spellLessons';
 import { effects } from '../../static/themedConfigs';
 import TouchHitArea from '../Input/TouchHitArea';
 import { isSelectionClick } from '../Input/selectionClick';
 
 export default function Slime({ enemy, selected, gestureRef }) {
-  const { t } = useTranslation();
   const group = useRef();
   const body = useRef();
   const icons = useRef();
@@ -75,17 +73,7 @@ export default function Slime({ enemy, selected, gestureRef }) {
       </mesh>)}
       <group ref={icons} position={[0,-1.12,0]}>
         <Html center style={{pointerEvents:'none'}}>
-          <div className="slime-runes" aria-label={t('slime.spells')}>
-            {enemy.remainingSpells.map(id => {
-              const lesson = spellLessons.find(item => item.id === id);
-              return <div className="slime-rune" key={id}>
-                <svg viewBox="0 0 100 100" role="img" aria-label={t(lesson.name)}>
-                  <path d={lesson.points.map(([x,y],i) => (i ? 'L' : 'M') + x * 100 + ',' + y * 100).join(' ')} fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-                  <circle cx={lesson.points[0][0]*100} cy={lesson.points[0][1]*100} r="4" fill={theme.colors.runeStart} />
-                </svg>
-              </div>;
-            })}
-          </div>
+          <SlimeRunes spells={enemy.remainingSpells}/>
         </Html>
       </group>
     </group>

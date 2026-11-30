@@ -1,5 +1,13 @@
 # UIdata — опись текущего интерфейса
 
+## Правки обучения · 6.1.1
+
+В обучении возврат стрелкой начинает выбранный урок заново. Поле earned хранит зачёт независимо от текущей попытки, выход книжкой сохраняет прогресс. Для доставки лепестков после левитации требуется начать перетаскивание у лепестков и довести их до котла. При выборе подсвечиваются ингредиент и враги. Каст вызывает звук, вспышку на цели и частицы палочки, при доставке ингредиента звучит сигнал успеха. Котёл покачивается при помешивании. Под слизнем видны оставшиеся руны из варки. Термометр и индикатор помешивания расположены слева снизу. Для учебных жестов снижен минимальный размах до .075 в координатах игрового поля.
+
+## 30.11.2026 — обновление 56
+
+В версии 6.1.0 появился отдельный режим «Обучение» по варке зелий. До первого полного прохождения он открывает список режимов, затем стоит последним. Шесть этапов охватывают нагрев, охлаждение, помешивание, перенос лепестков, кубов и слизня. Игра сохраняет этап и число успешных действий для каждого упражнения в поле guide игрового профиля. Стрелки переключают этап без зачёта. За выполнение всех упражнений игрок один раз получает 300 stones. Классические уроки дают свою отдельную награду 1000 stones. Миниатюра использует золотой знак подсказки 64×64 px. Сцена использует цвет surface и руку с палочкой из варки. Над котлом анимированный образец жеста высотой 17% кадра, навигация расположена в 3% от верхнего края. Нижняя подсказка использует шрифт 14–20 px. При уменьшенном движении образец статичен.
+
 Снимок исходников от **29.11.2026**, версия разработки **6.0.1**, пункты **38–55**. Стабильная база5.5.0 сохранена отдельно. Значения проверены по исходникам и автоматическим тестам; визуальная приёмка APK на телефоне ещё не выполнена.
 
 ## 55 — «Крутить»
@@ -1202,4 +1210,26 @@ button:disabled { opacity:.45;cursor:default; }
  .spin-runes .spell-hint { width:32px;height:32px; }
  .spin-runes .pot-rune span:last-child { font-size:12px; }
 }
+```
+
+## CSS 56 · Guide
+
+```css
+.guide,.guide-world,.guide-preview { position:absolute;inset:0;background:var(--color-surface); }
+.guide-world { touch-action:none; }
+.guide-preview { display:grid;place-items:center; }
+.guide-preview .hint-toggle { position:static;display:grid;place-items:center;width:64px;height:64px;font-size:40px; }
+.guide-nav,.guide-caption,.guide-board { background:var(--color-surface-card);color:var(--color-rune);border:1px solid var(--color-coin-border);border-radius:8px;padding:6px 12px; }
+.guide-nav,.guide-caption,.guide-glyph { position:absolute;left:50%;transform:translateX(-50%); }
+.guide-nav { top:3%;display:flex;align-items:center;gap:12px;white-space:nowrap; }
+.guide-nav button { min-width:40px;min-height:36px;font-size:22px; }
+.guide-caption { bottom:4%;width:min(68%,640px);text-align:center;font-size:clamp(14px,2.4vh,20px);pointer-events:none; }
+.guide-caption strong,.guide-caption small { display:block; }
+.guide-glyph { top:18%;height:17%;width:auto;aspect-ratio:1;pointer-events:none;color:var(--color-rune-start); }
+.guide-glyph polyline { fill:none;stroke:currentColor;stroke-width:.05;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:guide-trace 2.4s ease-out infinite; }
+.guide-glyph circle { fill:var(--color-text); }
+.guide-board { font-size:clamp(12px,2vh,18px);width:max-content;max-width:19vw; }
+@keyframes guide-trace { from {stroke-dashoffset:1} 70%,to {stroke-dashoffset:0} }
+@media(prefers-reduced-motion:reduce){.guide-glyph polyline{animation:none}}
+.guide .guide-meters { left:3%;bottom:4%;transform:none;pointer-events:none; }
 ```

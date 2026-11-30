@@ -8,7 +8,7 @@ import { writeBrewingHandFrame } from './brewingHandFrame';
 
 const origin = [0, 0, 0];
 
-export default function HandWand() {
+export default function HandWand({ getEffectState }) {
   const tip = useRef(new Vector3());
   const rig = useRef();
   const { camera, size } = useThree();
@@ -20,7 +20,7 @@ export default function HandWand() {
     rig.current.updateWorldMatrix(true, true);
   }, -3);
   return <>
-    <group ref={rig}><HandWandRig tip={tip} position={origin} /></group>
-    <WandParticles tip={tip} />
+    <group ref={rig}><HandWandRig tip={tip} getEffectState={getEffectState} position={origin} /></group>
+    <WandParticles getEffectState={getEffectState} tip={tip} />
   </>;
 }

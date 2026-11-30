@@ -235,3 +235,33 @@ test('spin payment deducts exactly once per call and rejects invalid or unafford
  assert.equal(s().stones,60);assert.equal(s().paySpin(60),true);assert.equal(s().stones,0);
  assert.equal(s().paySpin(60),false);assert.equal(s().stones,0);
 });
+
+test('brewing guide resumes after reload and pays only for the first complete practice',async()=>{
+ const first=await fixture({stones:40,tutorialProgress:{1:2}});
+ first.s().enterGuide();first.s().guidePage(3);first.s().guideAction(3);
+ const snapshot=JSON.parse(first.saved.get('hpproject-save-v1')).state;
+ const {s}=await fixture(snapshot);
+ assert.equal(s().guideActive,false);assert.equal(s().guide.page,3);assert.equal(s().guide.counts[3],1);
+ s().enterGuide();s().guidePage(5);s().guideAction(9);assert.equal(s().stones,40);
+ const tasks=[[1,1,1],[2,2,2],[5,5,5,5],[3,'deliver'],[1,2],[1,2,5]];
+ for(let pass=0;pass<2;pass++){
+  for(const [page,actions] of tasks.entries()){s().guidePage(page);for(const action of actions)s().guideAction(action);}
+  assert.equal(s().stones,340);assert.equal(s().guide.completed,true);s().exitToMenu();s().enterGuide();
+ }
+ assert.deepEqual(s().tutorialProgress,{1:2});
+});
+
+test('revisiting a lesson resets the attempt but keeps first-completion credit',async()=>{
+ const {s}=await fixture({stones:10});
+ s().enterGuide();
+ for(const spell of [1,1,1])s().guideAction(spell);
+ s().guidePage(1);s().guideAction(2);s().guidePage(0);
+ assert.equal(s().guide.counts[0],0);assert.equal(s().guide.earned[0],true);
+ for(const [i,steps] of [[2,2],[5,5,5,5],[3,'deliver'],[1,2],[1,2,5]].entries()){
+  s().guidePage(i+1);for(const step of steps)s().guideAction(step);
+ }
+ assert.equal(s().guide.completed,true);assert.equal(s().stones,310);
+ s().guidePage(4);assert.equal(s().guide.counts[4],0);
+ for(const step of [1,2])s().guideAction(step);
+ assert.equal(s().stones,310);
+});
