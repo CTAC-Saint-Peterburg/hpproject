@@ -1,0 +1,1 @@
+﻿<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/hp_pot_background"/><foreground android:drawable="@mipmap/hp_pot_foreground"/></adaptive-icon>

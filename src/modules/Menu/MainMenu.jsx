@@ -1,3 +1,4 @@
+import TypeSettings from '../Display/TypeSettings.jsx';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { languages } from '../../translate/i18n';
@@ -40,7 +41,7 @@ export default function MainMenu() {
  {page === 'help' && <><h2>{t('menu.help')}</h2><p>{t('help.heat')}</p><p>{t('help.ingredients')}</p><p>{t('help.rules')}</p></>}
  {page === 'shop' && <Shop />}
  {page === 'bestiary' && <Bestiary />}
- {page === 'settings' && <><AudioSettings /><HintSettings /><DisplaySettings /></>}
+ {page === 'settings' && <><AudioSettings /><HintSettings /><DisplaySettings /><TypeSettings /></>}
  </div>}
  </section>;
 }

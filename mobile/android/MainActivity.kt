@@ -32,6 +32,22 @@ class MainActivity : Activity() {
             }
         }
     }
+    @Suppress("DEPRECATION")
+    private fun hideNavigation() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.insetsController?.apply {
+                systemBarsBehavior = android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                hide(android.view.WindowInsets.Type.navigationBars())
+            }
+        } else {
+            window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        }
+    }
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideNavigation()
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
@@ -44,6 +60,7 @@ class MainActivity : Activity() {
         frame.setBackgroundColor(android.graphics.Color.BLACK)
         frame.addView(web, FrameLayout.LayoutParams(-1, -1))
         setContentView(frame)
+        hideNavigation()
         frame.setOnApplyWindowInsetsListener { view, insets ->
             if (Build.VERSION.SDK_INT >= 30) {
                 val bars = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout() or android.view.WindowInsets.Type.mandatorySystemGestures())
@@ -78,7 +95,7 @@ class MainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
                 request.url.scheme != "https" || request.url.host != "appassets.androidplatform.net" || request.url.port !in listOf(-1, 443)
         }
-        if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { confirmExit() }
+        if (Build.VERSION.SDK_INT >= 33) onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { handleBack() }
         web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
     }
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -87,6 +104,11 @@ class MainActivity : Activity() {
         // Resize the existing WebView; do not reload JS or recreate game stores.
     }
     private fun pauseGame() { web.evaluateJavascript("window.dispatchEvent(new Event('android-pause'))", null) }
+    private fun handleBack() {
+        web.evaluateJavascript("(() => { const dialog = document.querySelector('dialog[open]'); if (!dialog) return false; dialog.close(); return true; })()") { closed ->
+            if (closed != "true") confirmExit()
+        }
+    }
     private fun confirmExit() {
         pauseGame()
         AlertDialog.Builder(this).setMessage("Выйти из игры?")

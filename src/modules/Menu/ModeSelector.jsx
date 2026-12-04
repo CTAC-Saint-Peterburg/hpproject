@@ -1,3 +1,4 @@
+import MissionPicker from './MissionPicker';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import missions from '../../static/missions.json';
@@ -23,14 +24,8 @@ export default function ModeSelector({ mode, onMode, onDefense }) {
       <button className="mode-arrow" aria-label={t('mode.next')} onClick={() => switchMode(1)}>›</button>
     </div>
     <div className="mode-actions">
-      {brewing ? <label className="mode-mission"><span className="sr-only">{t('menu.mission')}</span>
-        <span className="mode-mission-value" aria-hidden="true">{missionLabel(s.selectedLevel, missions[s.selectedLevel])}</span>
-        <select aria-label={t('menu.mission')} value={s.selectedLevel} onChange={e => s.setLevel(e.target.value)}>
-          {Object.entries(missions).sort(([, a], [, b]) => a.difficulty - b.difficulty).map(([id, m]) => <option key={id} value={id}>
-            {missionLabel(id, m)}
-          </option>)}
-        </select>
-      </label> : <p className="mode-defense-note">{t(mode === 'guide' ? 'guide.summary' : mode === 'spin' ? 'spin.prepare' : 'mode.prepare')}</p>}
+      {brewing ? <MissionPicker value={s.selectedLevel} onChange={s.setLevel} options={Object.entries(missions)
+        .sort(([,a],[,b])=>a.difficulty-b.difficulty).map(([id,m])=>({id,label:missionLabel(id,m)}))}/> : <p className="mode-defense-note">{t(mode === 'guide' ? 'guide.summary' : mode === 'spin' ? 'spin.prepare' : 'mode.prepare')}</p>}
       <button className="mode-play" onClick={() => mode === 'guide' ? s.enterGuide() : brewing ? s.beginMission(s.selectedLevel) : mode === 'spin' ? useSpinStore.getState().enter() : onDefense()}>{t('menu.play')}</button>
     </div>
   </section>;

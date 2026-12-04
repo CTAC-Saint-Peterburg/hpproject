@@ -1,0 +1,41 @@
+.menu { font-size:calc(16px + var(--size-menuText, 0px)); overflow-wrap:anywhere; }
+.menu-page-items { justify-content:safe center; overflow-y:auto; }
+.menu .mission-dialog {
+  box-sizing:border-box; width:min(90vw,32rem); max-height:84vh; padding:16px;
+  background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-border); border-radius:12px;
+}
+.mission-dialog::backdrop { background:rgba(12,9,20,.78); }
+.mission-dialog > div { display:grid; grid-template-rows:auto minmax(0,1fr) auto; max-height:calc(84vh - 36px); gap:10px; }
+.mission-dialog .mission-list { display:grid; gap:6px; overflow:auto; padding:3px; }
+.mission-list button[aria-current=true] { border-color:var(--color-rune); color:var(--color-rune); background:var(--color-button-hover); }
+.menu .mode-mission-value { width:100%; height:auto; padding-inline:24px; }
+.type-settings fieldset { min-width:0; margin:0; padding:10px; border:1px solid var(--color-border); border-radius:8px; }
+.type-settings legend { color:var(--color-rune); padding-inline:4px; }
+.type-row { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); align-items:center; gap:10px; padding:8px 0; }
+.type-row input { width:100%; margin:0; accent-color:var(--color-rune); }
+.type-row > :last-child { min-width:0; text-align:center; overflow-wrap:anywhere; }
+.type-icon .spell-hint { width:var(--sample); height:var(--sample); }
+.game-frame-active .hud { font-size:calc(14px + var(--size-brewHints)); }
+.game-frame-active .arena-hints { font-size:calc(14px + var(--size-arenaHints)); }
+.app[data-mode=defense] { --prompt-offset:var(--size-arenaHints); }
+.app[data-mode=brewing] { --prompt-offset:var(--size-brewHints); }
+.target-prompt { font-size:calc(18px + var(--prompt-offset,0px)); }
+.pot-rune { width:auto; min-width:44px; }
+.pot-runes .spell-hint { width:calc(30px + var(--size-brewIcons)); height:calc(30px + var(--size-brewIcons)); }
+.ingredient-rune .spell-hint { width:calc(38px + var(--size-brewIcons)); height:calc(38px + var(--size-brewIcons)); }
+.slime-rune { width:calc(53.2px + var(--size-brewIcons)); }
+.slime-rune svg { width:calc(39.2px + var(--size-brewIcons)); height:calc(39.2px + var(--size-brewIcons)); }
+.arena-rune { width:calc(28px + var(--size-arenaIcons)); height:calc(28px + var(--size-arenaIcons)); }
+.arena-crystal-status .spell-hint { --icon-base:25px; }
+.arena-potion-hint .spell-hint,.arena-coin-hint .spell-hint { --icon-base:34px; }
+.arena-crystal-status .spell-hint,.arena-potion-hint .spell-hint,.arena-coin-hint .spell-hint {
+  width:calc(var(--icon-base) + var(--size-arenaIcons)); height:calc(var(--icon-base) + var(--size-arenaIcons)); flex-basis:calc(var(--icon-base) + var(--size-arenaIcons));
+}
+.arena-enemy-status-list > span { height:auto; white-space:normal; overflow-wrap:anywhere; text-align:center; line-height:calc(16px + var(--size-arenaLabels)); }
+@media(max-height:600px) {
+  .ingredient-rune .spell-hint { width:calc(36px + var(--size-brewIcons)); height:calc(36px + var(--size-brewIcons)); }
+  .target-prompt { font-size:calc(16px + var(--prompt-offset,0px)); }
+}
+
+.arena-projectile-label { font-size:calc(var(--type-tiny) + var(--size-arenaHints)); }
+.arena-coin-result { font-size:calc(var(--type-hint) + var(--size-arenaHints)); }

@@ -50,7 +50,7 @@ export default function ArenaCoin({ selected, result, time, toss, startedAt = 0,
     </group>
     {selected && !toss && !resolved && <Html center position={[0, .8, 0]} zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
       <div className="arena-coin-hint" style={{ display: 'flex', alignItems: 'center', gap: 8, width: 220, padding: 8,
-        borderRadius: 8, background: 'var(--color-coin-panel)', color: 'var(--color-rune)', fontSize: 'var(--type-small)' }}>
+        borderRadius: 8, background: 'var(--color-coin-panel)', color: 'var(--color-rune)', fontSize: 'calc(var(--type-small) + var(--size-arenaHints))' }}>
         <SpellHint spellId={3} labelKey="arena.coinHint" /><span>{t('arena.coinHint')}</span>
       </div>
     </Html>}

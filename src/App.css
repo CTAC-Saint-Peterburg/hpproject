@@ -1,4 +1,4 @@
-﻿.app { position: relative; width: 100%; height: 100svh; overflow: hidden; }
+.app { position: relative; width: 100%; height: 100svh; overflow: hidden; }
 .menu { box-sizing: border-box; height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 16px; padding: 72px 24px; background: var(--color-surface); }
 .menu p { max-width: 680px; } .menu article { padding: 12px; background: var(--color-surface-card); width: min(600px, 90%); }
 button, select { font: inherit; padding: 10px 16px; border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-white); background: var(--color-button); cursor: pointer; }
@@ -15,36 +15,36 @@ button:hover { background: var(--color-button-hover); } select { max-width: 90vw
 .bestiary-menu { justify-content:flex-start; }
 .bestiary { width:min(1120px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;flex-shrink:0; }
 .bestiary h2,.bestiary h3,.bestiary h4,.bestiary p { margin:0; }
-.bestiary .bestiary-intro { max-width:900px;text-align:center;color:var(--color-recipe-upcoming);font-size:var(--type-hint); }
+.bestiary .bestiary-intro { max-width:900px;text-align:center;color:var(--color-recipe-upcoming);font-size:calc(var(--type-hint) + var(--size-menuText, 0px)); }
 .bestiary-filters { display:flex;flex-wrap:wrap;justify-content:center;gap:8px; }
 .bestiary button[aria-pressed=true] { border-color:var(--color-selected-border);background:var(--color-selected-surface); }
 .bestiary button:focus-visible { outline:2px solid var(--color-focus);outline-offset:3px; }
-.bestiary .bestiary-count { color:var(--color-shop-note);font-size:var(--type-hint); }
+.bestiary .bestiary-count { color:var(--color-shop-note);font-size:calc(var(--type-hint) + var(--size-menuText, 0px)); }
 .bestiary-layout { display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.4fr);gap:20px;width:100%;align-items:start; }
 .bestiary-list { display:flex;flex-direction:column;gap:8px;max-height:680px;overflow:auto;padding:4px;scrollbar-gutter:stable; }
 .bestiary-entry { display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left; }
 .bestiary-entry > span { display:flex;flex-direction:column;gap:6px;min-width:0; }
-.bestiary-entry strong { font-size:var(--type-body-small);line-height:1.3;overflow-wrap:anywhere; }
-.bestiary-entry small,.bestiary-mode { color:var(--color-recipe-upcoming);font-size:var(--type-small); }
+.bestiary-entry strong { font-size:calc(var(--type-body-small) + var(--size-menuText, 0px));line-height:1.3;overflow-wrap:anywhere; }
+.bestiary-entry small,.bestiary-mode { color:var(--color-recipe-upcoming);font-size:calc(var(--type-small) + var(--size-menuText, 0px)); }
 .bestiary-thumbnail { flex:0 0 54px;width:54px;height:54px;overflow:visible; }
 .menu .bestiary-detail { box-sizing:border-box;width:100%;padding:22px;border:1px solid var(--color-card-border);border-radius:12px;text-align:left; }
 .bestiary-detail h3 { margin-top:7px;font-size:1.25em; }
-.bestiary-detail h4 { margin:20px 0 8px;color:var(--color-rune);font-size:var(--type-body-small); }
-.bestiary-detail p { font-size:var(--type-body-small);line-height:1.6; }
+.bestiary-detail h4 { margin:20px 0 8px;color:var(--color-rune);font-size:calc(var(--type-body-small) + var(--size-menuText, 0px)); }
+.bestiary-detail p { font-size:calc(var(--type-body-small) + var(--size-menuText, 0px));line-height:1.6; }
 .bestiary-preview { width:100%;height:240px;margin:16px 0;border:1px solid var(--color-border);border-radius:10px;overflow:hidden; }
 .bestiary-spells { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;padding:0;margin:0;list-style:none; }
-.bestiary-spells li { display:flex;align-items:center;gap:9px;font-size:var(--type-compact); }
+.bestiary-spells li { display:flex;align-items:center;gap:9px;font-size:calc(var(--type-compact) + var(--size-menuText, 0px)); }
 .bestiary-spells .spell-hint { flex:0 0 40px;width:40px;height:40px; }
 @media(max-width:700px) {
   .bestiary-layout { grid-template-columns:minmax(0,1fr);gap:14px; }
   .bestiary-list { max-height:245px; }
   .menu .bestiary-detail { padding:16px; }
   .bestiary-preview { height:215px; }
-  .bestiary-filters button { padding:8px 11px;font-size:var(--type-hint); }
+  .bestiary-filters button { padding:8px 11px;font-size:calc(var(--type-hint) + var(--size-menuText, 0px)); }
 }
 .audio-settings { box-sizing:border-box;display:flex;flex-direction:column;gap:22px;flex-shrink:0;width:min(480px,100%);padding:24px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface-card);text-align:left; }
 .audio-settings h2,.audio-settings p { margin:0; }
-.audio-settings p { font-size:var(--type-hint);line-height:1.5; }
+.audio-settings p { font-size:calc(var(--type-hint) + var(--size-menuText, 0px));line-height:1.5; }
 .audio-settings .audio-toggle { flex-direction:row;align-items:center;gap:12px;cursor:pointer; }
 .audio-toggle input { width:22px;height:22px;accent-color:var(--color-rune); }
 .audio-volume > span { display:flex;align-items:center;justify-content:space-between;gap:12px; }
@@ -71,13 +71,13 @@ button:disabled { opacity: .45; cursor: default; }
 .shop-potion-flask { width:48px;height:43px;border-radius:50% 50% 38% 38%; }
 .shop-potion-flask::before { top:-17px;height:18px; }
 .shop-potion-flask::after { top:-22px; }
-.shop-effects-note { color:var(--color-recipe-upcoming);font-size:var(--type-hint);text-align:center; }
+.shop-effects-note { color:var(--color-recipe-upcoming);font-size:calc(var(--type-hint) + var(--size-menuText, 0px));text-align:center; }
 .shop .shop-feedback { min-height:1.3em;margin:0;color:var(--color-rune); }
-.shop-card .shop-item-type { font-size:var(--type-small); }
-.shop-potion-stock { text-align:center;font-size:var(--type-hint); }
+.shop-card .shop-item-type { font-size:calc(var(--type-small) + var(--size-menuText, 0px)); }
+.shop-potion-stock { text-align:center;font-size:calc(var(--type-hint) + var(--size-menuText, 0px)); }
 .shop-potion-stock p { margin:3px 0; }
-.shop-potion-stock select,.potion-card select { width:100%;max-width:100%;box-sizing:border-box;font-size:14px; }
-.recipe-quality-rule { max-width:360px;font-size:12px;line-height:1.4;color:var(--color-rune); }
+.shop-potion-stock select,.potion-card select { width:100%;max-width:100%;box-sizing:border-box;font-size:calc(14px + var(--size-menuText, 0px)); }
+.recipe-quality-rule { max-width:360px;font-size:calc(12px + var(--size-brewHints, 0px));line-height:1.4;color:var(--color-rune); }
 .slime-runes { display: flex; gap: 5.6px; width: max-content; max-width: 85vw; justify-content: center; }
 .slime-rune { width: 53.2px; padding: 3.5px; border: .7px solid var(--color-slime-border); border-radius: 7px; background: var(--color-slime-veil); color: var(--color-slime-text); text-align: center; box-shadow: 0 1.4px 8.4px var(--color-shadow-medium); }
 .slime-rune svg { display: block; width: 39.2px; height: 39.2px; margin: auto; }
@@ -104,12 +104,12 @@ button:disabled { opacity: .45; cursor: default; }
 .arena-enemy-hint .arena-health { min-width:48px;width:48px;margin:0;height:7px;background:var(--color-black);outline:1px solid var(--color-white);box-shadow:0 0 0 2px var(--color-black),0 2px 4px var(--color-black); }
 .arena-enemy-hint .arena-health i { background:var(--color-white); }
 .arena-enemy-hint .arena-rune { color:var(--color-rune);background:rgba(0,0,0,.82);border-radius:6px;filter:drop-shadow(0 1px 2px var(--color-black)); }
-.arena-enemy-hint-content > span,.arena-enemy-hint-content > b { padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.88);color:var(--color-white);font-size:16px;font-weight:800;line-height:22px;font-variant-numeric:tabular-nums; }
+.arena-enemy-hint-content > span,.arena-enemy-hint-content > b { padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.88);color:var(--color-white);font-size:calc(16px + var(--size-arenaLabels, 0px));font-weight:800;line-height:22px;font-variant-numeric:tabular-nums; }
 .arena-enemy-hint.is-selected::after { content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:12px;height:2px;background:var(--color-enemy-selected); }
 .arena-enemy-hint.is-dangerous { color:var(--color-hud-red); }
 .arena-enemy-hint.is-dangerous .arena-rune { color:var(--color-hud-red); }
 .arena-enemy-status-list { position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:156px;display:flex;flex-direction:column;align-items:center;gap:2px; }
-.arena-enemy-status-list > span { box-sizing:border-box;max-width:100%;height:16px;padding:0 4px;border-radius:3px;background:rgba(0,0,0,.88);color:var(--color-white);font-size:10px;font-weight:600;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.arena-enemy-status-list > span { box-sizing:border-box;max-width:100%;height:16px;padding:0 4px;border-radius:3px;background:rgba(0,0,0,.88);color:var(--color-white);font-size:calc(10px + var(--size-arenaLabels, 0px));font-weight:600;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
 .arena-rune { width:28px;height:28px;color:var(--color-rune); }
 .arena-counter-runes { display:flex;align-items:center;justify-content:center;gap:2px; }
 .arena-enemy-status { max-width:180px;text-align:center;line-height:1.2; }
@@ -124,17 +124,17 @@ button:disabled { opacity: .45; cursor: default; }
 .arena-buffs span { white-space:nowrap; }
 .arena-potion-count { display:block;min-width:24px;padding:3px 6px;border-radius:6px;background:var(--color-arena-hint);color:var(--color-rune);font-size:var(--type-small);font-weight:700;text-align:center;white-space:nowrap; }
 .arena-potion-empty { color:var(--color-recipe-upcoming);opacity:.7; }
-.arena-crystal-status { box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(150px,32vw);padding:7px 8px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-arena-hint);color:var(--color-text);font-size:var(--type-small);line-height:1.25;text-align:center; }
-.arena-crystal-status strong { font-size:var(--type-small); }
+.arena-crystal-status { box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(150px,32vw);padding:7px 8px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-arena-hint);color:var(--color-text);font-size:calc(var(--type-small) + var(--size-arenaHints, 0px));line-height:1.25;text-align:center; }
+.arena-crystal-status strong { font-size:calc(var(--type-small) + var(--size-arenaHints, 0px)); }
 .arena-crystal-status > div { display:flex;align-items:center;justify-content:center;gap:5px;width:100%; }
 .arena-crystal-status .spell-hint { flex:0 0 25px;width:25px;height:25px;color:inherit; }
-.arena-crystal-status small { color:var(--color-recipe-upcoming);font-size:var(--type-tiny); }
+.arena-crystal-status small { color:var(--color-recipe-upcoming);font-size:calc(var(--type-tiny) + var(--size-arenaHints, 0px)); }
 .arena-crystal-status-selected { border-color:var(--color-crystal-selected); }
 .arena-crystal-status-burn { color:var(--color-crystal-burn); }
 .arena-crystal-status-freeze { color:var(--color-crystal-freeze); }
 .arena-crystal-status-crowd { color:var(--color-rune); }
-.arena-potion-hint { box-sizing:border-box;width:min(240px,65vw);padding:9px 11px;border:1px solid var(--color-coin-border);border-radius:9px;background:var(--color-coin-panel);color:var(--color-text);font-size:var(--type-small);line-height:1.35;text-align:left;box-shadow:0 2px 12px var(--color-shadow-medium); }
-.arena-potion-hint strong { display:block;color:var(--color-rune);font-size:var(--type-compact); }
+.arena-potion-hint { box-sizing:border-box;width:min(240px,65vw);padding:9px 11px;border:1px solid var(--color-coin-border);border-radius:9px;background:var(--color-coin-panel);color:var(--color-text);font-size:calc(var(--type-small) + var(--size-arenaHints, 0px));line-height:1.35;text-align:left;box-shadow:0 2px 12px var(--color-shadow-medium); }
+.arena-potion-hint strong { display:block;color:var(--color-rune);font-size:calc(var(--type-compact) + var(--size-arenaHints, 0px)); }
 .arena-potion-hint p { margin:4px 0 7px; }
 .arena-potion-hint > div { display:flex;gap:8px;align-items:center; }
 .arena-potion-hint .spell-hint { flex:0 0 34px;width:34px;height:34px; }
@@ -182,7 +182,7 @@ button:disabled { opacity: .45; cursor: default; }
 .pot-runes { display: flex; align-items: flex-start; justify-content: center; gap: 5px; }
 .pot-rune { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 48px; color: var(--color-rune); }
 .pot-rune .spell-hint { width: 30px; height: 30px; border-radius: 50%; color: inherit; background: var(--color-surface-veil); }
-.pot-rune span:last-child { font-size: var(--type-tiny); line-height: 1.1; white-space: nowrap; text-shadow: 0 1px 3px var(--color-black); }
+.pot-rune span:last-child { font-size: calc(var(--type-tiny) + var(--size-brewHints, 0px)); line-height: 1.1; white-space: nowrap; text-shadow: 0 1px 3px var(--color-black); }
 .pot-rune-heat { color: var(--color-spell-effects-spells1-color); }
 .pot-rune-cool { color: var(--color-spell-effects-spells2-color); }
 .pot-rune-stir { color: var(--color-spell-effects-spells5-color); }
